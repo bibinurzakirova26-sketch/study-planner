@@ -74,6 +74,7 @@ label { display: grid; gap: 5px; font-size: .88rem; color: var(--muted); }
 .error { color: var(--accent-dark); min-height: 1.2em; font-size: .9rem; }
 
 .card {
+  min-width: 0;
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 16px;
@@ -368,12 +369,12 @@ label { display: grid; gap: 5px; font-size: .88rem; color: var(--muted); }
 
 /* ===== адаптивность ===== */
 @media (max-width: 1100px) {
-  .schedule-layout { grid-template-columns: 1fr; }
+  .schedule-layout { grid-template-columns: minmax(0, 1fr); }
   .side-col { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
   .side-col > .primary { grid-column: 1 / -1; }
 }
 @media (max-width: 860px) {
-  .shell { grid-template-columns: 1fr; margin: 0; border-radius: 0; padding: 10px; }
+  .shell { grid-template-columns: minmax(0, 1fr); margin: 0; border-radius: 0; padding: 10px; }
   .sidebar { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px; }
   .sidebar nav { display: flex; gap: 6px; flex-wrap: wrap; }
   .nav-label { display: none; }
@@ -381,5 +382,5 @@ label { display: grid; gap: 5px; font-size: .88rem; color: var(--muted); }
   .progress-card { margin: 0 0 0 auto; padding: 10px 14px; min-width: 170px; }
   .pc-title { display: none; }
   .pc-text { margin-bottom: 6px; }
-  .tasks-layout { grid-template-columns: 1fr; }
+  .tasks-layout { grid-template-columns: minmax(0, 1fr); }
 }
